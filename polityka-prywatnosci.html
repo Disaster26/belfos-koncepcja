@@ -108,9 +108,8 @@ section{padding:clamp(64px,8vw,110px) 0}
 .tasma{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:14px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--czarny) var(--linia)}
 .tasma.drag{cursor:grabbing;scroll-snap-type:none}
 .tasma figure{flex:0 0 clamp(250px,28vw,340px);scroll-snap-align:start;background:#fff;border:1px solid var(--linia)}
-.tasma img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;pointer-events:none;user-select:none}
+.tasma img{width:100%;height:clamp(240px,26vw,340px);object-fit:contain;background:#fff;pointer-events:none;user-select:none}
 .tasma figure.szer{flex-basis:clamp(300px,40vw,520px)}
-.tasma figure.szer img{aspect-ratio:16/10}
 .tasma figcaption{font-family:Saira,sans-serif;font-weight:600;font-size:16px;padding:12px 16px;border-top:4px solid var(--zolty)}
 /* ciemna sekcja */
 .noc{background:var(--czarny);color:#E9EAEC;position:relative;overflow:hidden}
