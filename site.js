@@ -13,6 +13,4 @@ document.querySelectorAll('.strz').forEach(function(s){
 });
 var c=document.getElementById('cookies');
 if(c){c.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){try{localStorage.setItem('bf_cookies',btn.dataset.c)}catch(e){}c.hidden=true})})}
-var mb=document.getElementById('mapa-btn');
-if(mb){mb.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.google.com/maps?q=ul.+Kr%C3%B3lewska+7%2F9,+26-600+Radom&output=embed';f.title='Mapa: ul. Królewska 7/9, Radom';f.loading='lazy';var m=document.getElementById('mapa');m.innerHTML='';m.appendChild(f)})}
 })();
