@@ -77,13 +77,26 @@ h3{font-size:22px;font-weight:700}
 .hero-foto figcaption{position:absolute;left:0;bottom:0;background:var(--czarny);color:#fff;font-size:14px;padding:8px 14px}
 @media(max-width:900px){
  .hero{grid-template-columns:1fr;min-height:0}
- .hero-foto{order:-1;height:clamp(170px,30svh,320px)}
+ .hero-foto{order:-1;display:flex;flex-direction:column}
+ .hero-foto picture{display:block}
+ .hero-foto img{height:clamp(220px,34svh,360px);object-position:50% 37%}
+ .hero-foto figcaption{position:static;font-size:13px;padding:7px 20px;border-bottom:3px solid var(--zolty)}
  .hero h1{font-size:clamp(32px,9vw,44px)}
  .hero-txt{padding:26px 20px 84px}
  .hero .pasy{bottom:30px}
  .hero h1 span{margin-top:10px}
  .hero p{margin-top:16px}.hero .cta{margin-top:24px}
  .hero .btn{flex:1 1 auto;justify-content:center}
+}
+@media(max-width:600px){
+ .hero-foto img{height:auto;aspect-ratio:520/310}
+}
+@media(max-width:600px) and (max-height:700px){
+ .hero-txt{padding-top:18px}
+ .hero h1{font-size:30px}
+ .hero p{display:none}
+ .hero .cta{margin-top:18px;gap:10px}
+ .hero .btn{padding:12px 18px;font-size:17px}
 }
 /* sekcje */
 section{padding:clamp(64px,8vw,110px) 0}
