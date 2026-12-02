@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/saira-rdzen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-rdzen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-nadruk.webp" media="(max-width:600px)" fetchpriority="high"><link rel="preload" as="image" href="img/hero.webp" media="(min-width:601px)" imagesrcset="img/hero-480.webp 480w, img/hero.webp 673w" imagesizes="(max-width:900px) 100vw, 46vw" fetchpriority="high">
+
 <style>@font-face{font-family:"Saira";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/saira-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00F3,U+2013,U+2018-2019,U+201C-201E,U+2022,U+2026}
 @font-face{font-family:"Saira";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/saira-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00F3,U+2013,U+2018-2019,U+201C-201E,U+2022,U+2026}
@@ -65,13 +65,23 @@ h3{font-size:22px;font-weight:700}
 .btn-z{background:var(--zolty);color:var(--czarny);border-color:var(--zolty)}.btn-z:hover{background:#fff;border-color:#fff}
 .btn svg{width:18px;height:18px;flex:none}
 /* pierwszy ekran */
-.hero{display:grid;grid-template-columns:1fr min(46%,640px);background:var(--zolty);min-height:min(calc(100svh - 76px),720px)}
+.hero{display:grid;grid-template-columns:1fr minmax(0,calc(480px + max(20px,(100vw - 1200px)/2)));background:var(--zolty);min-height:min(calc(100svh - 76px),620px)}
 .hero-txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:60px clamp(20px,5vw,80px) 130px max(20px,calc((100vw - 1200px)/2))}
 .hero h1{font-size:clamp(36px,4.6vw,64px);font-weight:800;max-width:15ch}
 .hero h1 span{display:block;font-weight:500;font-size:.56em;margin-top:14px;max-width:24ch;line-height:1.2}
 .hero p{font-size:clamp(17px,1.3vw,19px);max-width:46ch;margin-top:22px;color:#262626}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero .pasy{position:absolute;left:0;right:0;bottom:46px}
+.zaufali{align-self:center;margin:40px max(20px,calc((100vw - 1200px)/2)) 40px 30px;background:#fff;padding:22px 24px 24px;border-top:5px solid var(--czarny)}
+.zaufali h2{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tekst2)}
+.loga{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.loga li{display:flex;align-items:center;justify-content:center;height:74px;padding:10px 12px;border:1px solid var(--linia)}
+.loga img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.linia-nr{font-family:Saira,sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--tekst2);margin-bottom:10px}
+.linia{align-items:start}
+.normy{display:grid;gap:12px;align-self:end}
+.normy p{border-left:5px solid var(--zolty);background:#fff;padding:14px 18px;font-size:16px;border-top:1px solid var(--linia);border-right:1px solid var(--linia);border-bottom:1px solid var(--linia)}
+.deluxe .foto{max-width:420px;justify-self:center}
 .hero-foto{position:relative;overflow:hidden;background:#3a3a3a}
 .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero-foto figcaption{position:absolute;left:0;bottom:0;background:var(--czarny);color:#fff;font-size:14px;padding:8px 14px}
@@ -87,6 +97,9 @@ h3{font-size:22px;font-weight:700}
  .hero h1 span{margin-top:10px}
  .hero p{margin-top:16px}.hero .cta{margin-top:24px}
  .hero .btn{flex:1 1 auto;justify-content:center}
+ .zaufali{margin:0 20px 34px;padding:16px 16px 18px}
+ .loga{gap:8px}
+ .loga li{height:60px;padding:8px}
 }
 @media(max-width:600px){
  .hero-foto img{height:auto;aspect-ratio:520/310}
@@ -203,46 +216,81 @@ section{padding:clamp(64px,8vw,110px) 0}
 <section class="hero" style="padding:0" aria-label="Kamizelki odblaskowe BEL-FOS">
 <div class="hero-txt">
 <h1>Kamizelki odblaskowe dla dorosłych<span>Z nadrukiem Państwa logo, szyte w dowolnym kolorze i rozmiarze</span></h1>
-<p>Dla firm, służb, szkół i organizatorów wydarzeń. Z Państwa logo lub napisem.</p>
+<p>Od stycznia 2014 r. nieprzerwanej działalności na rynku polskim i europejskim, oferujemy kamizelki ostrzegawcze. Wychodząc naprzeciw Państwa oczekiwaniom i wymaganiom, słuchając Państwa potrzeb powstała oferta, która zadowala wszystkich.</p>
 <div class="cta"><a class="btn btn-c" href="tel:+48664997404"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Zadzwoń: 664 997 404</a><a class="btn btn-j" href="mailto:bernadeta@bel-fos.pl?subject=Zapytanie%20o%20kamizelki"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Zapytaj o wycenę</a></div>
 <div class="pasy" aria-hidden="true"><i></i><i></i></div>
 </div>
-<figure class="hero-foto"><picture><source media="(max-width:600px)" srcset="img/hero-nadruk.webp" width="520" height="310"><img src="img/hero.webp" srcset="img/hero-480.webp 480w, img/hero.webp 673w" sizes="(max-width:900px) 100vw, 46vw" alt="Żółta kamizelka odblaskowa z nadrukiem logo orła, napisem Ratownik drogowy i logo ELE Taxi" width="673" height="851"></picture><figcaption>Kamizelka z nadrukiem logo i napisem</figcaption></figure>
+<div class="zaufali"><h2>Współpraca dotychczasowa</h2><ul class="loga"><li><img src="img/logo-brt-hartner.webp" alt="BRT Hartner" width="483" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-eggersmann.webp" alt="Eggersmann" width="762" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-backhus.webp" alt="Backhus" width="640" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-terra-select.webp" alt="Terra Select" width="663" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-gmina-lubien.webp" alt="Gmina Lubień" width="433" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-solidarnosc.webp" alt="NSZZ Solidarność Region Podlaski" width="375" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-agro-masz.webp" alt="Agro-Masz Wydmusy, okręgowa stacja kontroli pojazdów" width="616" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-scanbet.webp" alt="Scanbet" width="158" height="160" loading="lazy" decoding="async"></li><li><img src="img/logo-kwp-kielce.webp" alt="Komenda Wojewódzka Policji w Kielcach" width="160" height="160" loading="lazy" decoding="async"></li></ul></div>
 </section>
 
 <section>
-<div class="wrap dwie">
+<div class="wrap">
+<p class="linia-nr">Linia podstawowa</p>
+<div class="dwie linia">
 <div>
-<h2>Wersja podstawowa: żółta i pomarańczowa</h2>
-<p class="lead">Dwie taśmy odblaskowe, 100% poliester, znak CE. Z nadrukiem logo lub napisu.</p>
-<div class="fakty"><span>100% poliester</span><span>znak CE</span><span>L-XXXL</span></div>
+<h2>Kamizelka ostrzegawcza z pełnej dzianiny</h2>
+<p class="lead">Kamizelka ostrzegawcza 100% poliester, pełna dzianina z dwoma taśmami odblaskowymi, zapinana z przodu na rzep.</p>
+<ul class="lista"><li>żółty fluorescencyjny</li><li>pomarańczowy fluorescencyjny</li></ul>
 </div>
-<div class="foto"><img src="img/podstawowa.webp" srcset="img/podstawowa-480.webp 480w, img/podstawowa.webp 800w" sizes="(max-width:900px) 100vw, 50vw" alt="Kamizelki odblaskowe w wersji podstawowej: żółta i pomarańczowa z dwiema taśmami odblaskowymi" width="800" height="460" loading=lazy decoding=async><span class="pasek"></span></div>
+<div class="normy"><p><b>Rozmiar S i M</b> zgodny z EN ISO 13688:2013, CE kat. 1</p><p><b>Rozmiar L, XL, XXL, XXXL</b> zgodny z EN ISO 20471:2013 klasa 2</p></div>
+</div>
+<div class="tasma" tabindex="0" aria-label="Zdjęcia: kamizelki z pełnej dzianiny">
+<figure><img src="img/l1-pomaranczowa.webp" alt="Kamizelka ostrzegawcza pomarańczowa z dwiema taśmami" width="488" height="681" loading=lazy decoding=async><figcaption>Kamizelka ostrzegawcza pomarańczowa z dwiema taśmami</figcaption></figure>
+<figure><img src="img/l1-zolta.webp" alt="Kamizelka ostrzegawcza żółta z nadrukiem" width="1000" height="1333" loading=lazy decoding=async><figcaption>Kamizelka ostrzegawcza żółta z nadrukiem</figcaption></figure>
+<figure><img src="img/l1-efaflex.webp" alt="Kamizelka z nadrukiem logo Efaflex" width="1000" height="562" loading=lazy decoding=async><figcaption>Kamizelka z nadrukiem logo Efaflex</figcaption></figure>
+<figure><img src="img/l1-emblemat.webp" alt="Kamizelka żółta z emblematem" width="768" height="1024" loading=lazy decoding=async><figcaption>Kamizelka żółta z emblematem</figcaption></figure>
+<figure><img src="img/l1-mbank.webp" alt="Kamizelka z nadrukiem mBank" width="867" height="650" loading=lazy decoding=async><figcaption>Kamizelka z nadrukiem mBank</figcaption></figure>
+<figure><img src="img/l1-wodociagi.webp" alt="Kamizelka z nadrukiem na plecach" width="1000" height="1334" loading=lazy decoding=async><figcaption>Kamizelka z nadrukiem na plecach</figcaption></figure>
+</div>
 </div>
 </section>
 
 <section class="szare">
-<div class="wrap dwie odwr">
+<div class="wrap">
+<p class="linia-nr">Linia podstawowa</p>
+<div class="dwie linia">
 <div>
-<h2>Kamizelki szyte na zamówienie</h2>
-<p class="lead">Dowolny kolor, rozmiar, układ taśm i zapięcie. Także kamizelki siateczkowe.</p>
+<h2>Kamizelka ostrzegawcza siateczkowa</h2>
+<p class="lead">Kamizelka ostrzegawcza 100% poliester, dzianina ażurowa (siateczkowa) z dwoma taśmami odblaskowymi, zapinana z przodu na rzep.</p>
+<ul class="lista"><li>żółty fluorescencyjny</li><li>pomarańczowy fluorescencyjny</li></ul>
 </div>
-<div class="foto"><img src="img/kolory.webp" srcset="img/kolory-480.webp 480w, img/kolory.webp 1153w" sizes="(max-width:900px) 100vw, 50vw" alt="Wzornik dostępnych kolorów i rodzajów dzianiny do kamizelek ostrzegawczych" width="1153" height="821" loading=lazy decoding=async><span class="pasek"></span></div>
+<div class="normy"><p><b>Rozmiar S, M, L, XL i XXL</b> zgodny z PN-EN ISO 13688:2013</p></div>
+</div>
+<div class="tasma" tabindex="0" aria-label="Zdjęcia: kamizelki siateczkowe">
+<figure><img src="img/l2-pomaranczowa.webp" alt="Kamizelka siateczkowa pomarańczowa" width="549" height="680" loading=lazy decoding=async><figcaption>Kamizelka siateczkowa pomarańczowa</figcaption></figure>
+<figure><img src="img/l2-mars.webp" alt="Kamizelka siateczkowa z nadrukiem MARS" width="1000" height="1333" loading=lazy decoding=async><figcaption>Kamizelka siateczkowa z nadrukiem MARS</figcaption></figure>
+<figure><img src="img/l2-zolta.webp" alt="Kamizelka siateczkowa żółta" width="700" height="700" loading=lazy decoding=async><figcaption>Kamizelka siateczkowa żółta</figcaption></figure>
+<figure><img src="img/l2-odblask.webp" alt="Taśmy odblaskowe w świetle" width="918" height="1632" loading=lazy decoding=async><figcaption>Taśmy odblaskowe w świetle</figcaption></figure>
+<figure><img src="img/l2-plecy.webp" alt="Kamizelka siateczkowa z nadrukiem na plecach" width="1000" height="1334" loading=lazy decoding=async><figcaption>Kamizelka siateczkowa z nadrukiem na plecach</figcaption></figure>
+</div>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<div class="galeria-top"><div><h2>Przykładowe modele</h2><p class="lead">Każdy model uszyjemy w innym kolorze i z Państwa nadrukiem.</p></div>
+<div class="galeria-top"><div><h2>Linia dla lubiących się wyróżniać</h2><p class="lead">Sami Państwo decydujecie jaki kolor wybrać, jaki rodzaj dzianiny i jaki rodzaj zapięcia będzie najbardziej odpowiedni. Naszyjemy również dowolną konfigurację taśm odblaskowych oraz połączymy dwa kolory dzianiny w jednej kamizelce.</p></div>
 <div class="strz"><button data-kier="-1" aria-label="Poprzednie">&larr;</button><button data-kier="1" aria-label="Następne">&rarr;</button></div></div>
 <div class="tasma">
-<figure><img src="img/model-zolta.webp" alt="Kamizelka odblaskowa żółta" width="475" height="637" loading=lazy decoding=async><figcaption>Kamizelka odblaskowa żółta</figcaption></figure>
-<figure><img src="img/model-siatka.webp" alt="Czarna kamizelka siateczkowa (ażurowa)" width="779" height="836" loading=lazy decoding=async><figcaption>Czarna kamizelka siateczkowa (ażurowa)</figcaption></figure>
-<figure><img src="img/model-znacznik.webp" alt="Znacznik piłkarski" width="562" height="580" loading=lazy decoding=async><figcaption>Znacznik piłkarski</figcaption></figure>
-<figure><img src="img/model-niebieska.webp" alt="Kamizelka odblaskowa niebieska" width="502" height="640" loading=lazy decoding=async><figcaption>Kamizelka odblaskowa niebieska</figcaption></figure>
-<figure><img src="img/hero.webp" alt="Kamizelka z odblaskowym nadrukiem" width="673" height="851" loading=lazy decoding=async><figcaption>Kamizelka z odblaskowym nadrukiem</figcaption></figure>
-<figure><img src="img/model-klamerka.webp" alt="Kamizelka z klamerką (mundurowa)" width="825" height="718" loading=lazy decoding=async><figcaption>Kamizelka z klamerką (mundurowa)</figcaption></figure>
+<figure><img src="img/l3-kierownik.webp" alt="Biała kamizelka z napisem Kierownik zmiany" width="1000" height="689" loading=lazy decoding=async><figcaption>Biała kamizelka z napisem Kierownik zmiany</figcaption></figure>
+<figure><img src="img/l3-algeco.webp" alt="Kamizelka z nadrukiem Algeco" width="1000" height="1519" loading=lazy decoding=async><figcaption>Kamizelka z nadrukiem Algeco</figcaption></figure>
+<figure><img src="img/l3-inpost.webp" alt="Granatowa kamizelka z logo InPost" width="1000" height="1334" loading=lazy decoding=async><figcaption>Granatowa kamizelka z logo InPost</figcaption></figure>
+<figure><img src="img/l3-modlin.webp" alt="Różowa kamizelka z logo Warsaw Modlin Airport" width="466" height="566" loading=lazy decoding=async><figcaption>Różowa kamizelka z logo Warsaw Modlin Airport</figcaption></figure>
+<figure><img src="img/l3-dzianina.webp" alt="Próbnik kolorów: pełna dzianina" width="1000" height="1500" loading=lazy decoding=async><figcaption>Próbnik kolorów: pełna dzianina</figcaption></figure>
+<figure><img src="img/l3-dziurkowana.webp" alt="Próbnik kolorów: dzianina dziurkowana" width="1000" height="1500" loading=lazy decoding=async><figcaption>Próbnik kolorów: dzianina dziurkowana</figcaption></figure>
+<figure><img src="img/l3-siatka.webp" alt="Próbnik kolorów: siatka" width="1000" height="1500" loading=lazy decoding=async><figcaption>Próbnik kolorów: siatka</figcaption></figure>
+<figure><img src="img/l3-rs.webp" alt="Kamizelka z logo na piersi" width="1000" height="1000" loading=lazy decoding=async><figcaption>Kamizelka z logo na piersi</figcaption></figure>
+<figure><img src="img/l3-czarna.webp" alt="Czarna kamizelka siateczkowa" width="1000" height="1074" loading=lazy decoding=async><figcaption>Czarna kamizelka siateczkowa</figcaption></figure>
 </div>
+</div>
+</section>
+
+<section class="szare">
+<div class="wrap dwie deluxe">
+<div>
+<h2>Linia deluxe</h2>
+<p class="lead">Kamizelki dla najbardziej wymagających z emblematami pryzmatycznymi, taśmami odblaskowymi 3M, odpowiednie dla służb mundurowych, dostępne wyłącznie w kolorze żółtym fluorescencyjnym.</p>
+</div>
+<div class="foto"><img src="img/l4-pryzmat.webp" alt="Żółta kamizelka deluxe z emblematami pryzmatycznymi i taśmami 3M" width="735" height="980" loading=lazy decoding=async><span class="pasek"></span></div>
 </div>
 </section>
 

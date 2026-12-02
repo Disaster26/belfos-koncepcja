@@ -65,13 +65,23 @@ h3{font-size:22px;font-weight:700}
 .btn-z{background:var(--zolty);color:var(--czarny);border-color:var(--zolty)}.btn-z:hover{background:#fff;border-color:#fff}
 .btn svg{width:18px;height:18px;flex:none}
 /* pierwszy ekran */
-.hero{display:grid;grid-template-columns:1fr min(46%,640px);background:var(--zolty);min-height:min(calc(100svh - 76px),720px)}
+.hero{display:grid;grid-template-columns:1fr minmax(0,calc(480px + max(20px,(100vw - 1200px)/2)));background:var(--zolty);min-height:min(calc(100svh - 76px),620px)}
 .hero-txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:60px clamp(20px,5vw,80px) 130px max(20px,calc((100vw - 1200px)/2))}
 .hero h1{font-size:clamp(36px,4.6vw,64px);font-weight:800;max-width:15ch}
 .hero h1 span{display:block;font-weight:500;font-size:.56em;margin-top:14px;max-width:24ch;line-height:1.2}
 .hero p{font-size:clamp(17px,1.3vw,19px);max-width:46ch;margin-top:22px;color:#262626}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero .pasy{position:absolute;left:0;right:0;bottom:46px}
+.zaufali{align-self:center;margin:40px max(20px,calc((100vw - 1200px)/2)) 40px 30px;background:#fff;padding:22px 24px 24px;border-top:5px solid var(--czarny)}
+.zaufali h2{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tekst2)}
+.loga{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.loga li{display:flex;align-items:center;justify-content:center;height:74px;padding:10px 12px;border:1px solid var(--linia)}
+.loga img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.linia-nr{font-family:Saira,sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--tekst2);margin-bottom:10px}
+.linia{align-items:start}
+.normy{display:grid;gap:12px;align-self:end}
+.normy p{border-left:5px solid var(--zolty);background:#fff;padding:14px 18px;font-size:16px;border-top:1px solid var(--linia);border-right:1px solid var(--linia);border-bottom:1px solid var(--linia)}
+.deluxe .foto{max-width:420px;justify-self:center}
 .hero-foto{position:relative;overflow:hidden;background:#3a3a3a}
 .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero-foto figcaption{position:absolute;left:0;bottom:0;background:var(--czarny);color:#fff;font-size:14px;padding:8px 14px}
@@ -87,6 +97,9 @@ h3{font-size:22px;font-weight:700}
  .hero h1 span{margin-top:10px}
  .hero p{margin-top:16px}.hero .cta{margin-top:24px}
  .hero .btn{flex:1 1 auto;justify-content:center}
+ .zaufali{margin:0 20px 34px;padding:16px 16px 18px}
+ .loga{gap:8px}
+ .loga li{height:60px;padding:8px}
 }
 @media(max-width:600px){
  .hero-foto img{height:auto;aspect-ratio:520/310}
